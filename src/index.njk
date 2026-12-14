@@ -3,12 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>papa.exe</title>
+<title>{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<meta name="theme-color" content="#17150f">
+<link rel="canonical" href="{{ site.url }}/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ site.title }}">
+<meta property="og:description" content="{{ site.description }}">
+<meta property="og:url" content="{{ site.url }}/">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Courier+Prime&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <main id="wall" aria-label="A dark wall of sticky notes. Drag or use arrow keys to move.">
+  <h1 class="sr">{{ site.title }}</h1>
   <div id="canvas">
   {%- for note in collections.notes %}
     <article class="note" data-x="{{ note.data.pos.x }}" data-y="{{ note.data.pos.y }}" style="left:{{ note.data.pos.x }}px;top:{{ note.data.pos.y }}px;--r:{{ note.data.pos.r }}deg">

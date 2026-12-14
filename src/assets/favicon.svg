@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#17150f"/>
+  <g transform="rotate(-6 32 32)">
+    <path fill="#ecdc72" d="M11 11h42v32L43 53H11z"/>
+    <path fill="#d9c95f" d="M11 11h42v8H11z"/>
+    <path fill="#b8a843" d="M53 43H43v10z"/>
+    <text x="30" y="41" text-anchor="middle" font-family="cursive" font-size="28" fill="#1d2333">p.</text>
+  </g>
+</svg>

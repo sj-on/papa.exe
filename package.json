@@ -8,5 +8,7 @@
     "prestart": "npm run clean",
     "start": "eleventy --serve"
   },
-  "devDependencies": { "@11ty/eleventy": "3.0.0" }
+  "devDependencies": {
+    "@11ty/eleventy": "3.0.0"
+  }
 }
