@@ -1,0 +1,22 @@
+html, body { margin: 0; height: 100%; overflow: hidden; background: #17150f; }
+#wall { position: fixed; inset: 0; touch-action: none; cursor: grab; user-select: none; }
+#wall:active { cursor: grabbing; }
+#canvas { position: absolute; left: 50%; top: 50%; }
+.note {
+  position: absolute; box-sizing: border-box; width: 240px; height: 240px;
+  translate: -50% -50%; rotate: var(--r);
+  display: flex; flex-direction: column; padding: 30px 18px 12px;
+  background: linear-gradient(#d9c95f 0 22px, #ecdc72 22px);
+  color: #1d2333; font: 23px/1.15 "Gochi Hand", cursive;
+  box-shadow: 0 14px 22px -8px #000;
+}
+.note time { font: 12px "Courier Prime", monospace; position: absolute; top: 5px; right: 8px; }
+.note p { margin: 0 0 8px; }
+.note footer { margin-top: auto; text-align: right; }
+#torch {
+  position: fixed; inset: 0; pointer-events: none;
+  background: radial-gradient(circle 340px at var(--mx, 50%) var(--my, 50%),
+    transparent 0, rgb(0 0 0 / .35) 45%, rgb(0 0 0 / .97) 100%);
+}
+.note { transition: opacity 1.2s; }
+.note.read:not(.lit) { opacity: .4; }

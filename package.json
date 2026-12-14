@@ -1,0 +1,12 @@
+{
+  "name": "papa-exe",
+  "private": true,
+  "scripts": {
+    "clean": "node -e \"fs.rmSync('_site', { recursive: true, force: true })\"",
+    "prebuild": "npm run clean",
+    "build": "eleventy",
+    "prestart": "npm run clean",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": { "@11ty/eleventy": "3.0.0" }
+}

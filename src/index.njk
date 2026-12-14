@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>papa.exe</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Courier+Prime&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main id="wall" aria-label="A dark wall of sticky notes. Drag or use arrow keys to move.">
+  <div id="canvas">
+  {%- for note in collections.notes %}
+    <article class="note" data-x="{{ note.data.pos.x }}" data-y="{{ note.data.pos.y }}" style="left:{{ note.data.pos.x }}px;top:{{ note.data.pos.y }}px;--r:{{ note.data.pos.r }}deg">
+      <time>{{ note.data.timestamp }}</time>
+      {{ note.content | safe }}
+      <footer>p.</footer>
+    </article>
+  {%- endfor %}
+  </div>
+</main>
+<div id="torch" aria-hidden="true"></div>
+<script src="assets/wall.js"></script>
+</body>
+</html>
