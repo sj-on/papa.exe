@@ -21,3 +21,18 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #17150f; }
 .note { transition: opacity 1.2s; }
 .note.read:not(.lit) { opacity: .4; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#map {
+  position: fixed; right: 16px; bottom: 16px; width: 150px;
+  font: 12px "Courier Prime", monospace; color: #b9b189;
+}
+#count { margin: 0 0 6px; text-align: right; }
+#field {
+  position: relative; width: 150px; height: 150px; overflow: hidden; cursor: crosshair;
+  background: rgb(0 0 0 / .6); border: 1px solid #4a4528; touch-action: none;
+}
+#field b {
+  position: absolute; width: 5px; height: 5px; margin: -2.5px 0 0 -2.5px; border-radius: 50%;
+  background: #fff6a8; box-shadow: 0 0 6px 2px #ecdc72;
+}
+#field b.read { background: #5b5636; box-shadow: none; }
+#view { position: absolute; border: 1px solid #b9b189; box-sizing: border-box; pointer-events: none; }

@@ -8,7 +8,10 @@ let x = first ? -first.dataset.x : 0;
 let y = first ? -first.dataset.y : 0;
 let last = null;
 
-const draw = () => (canvas.style.transform = `translate(${x}px, ${y}px)`);
+const draw = () => {
+  canvas.style.transform = `translate(${x}px, ${y}px)`;
+  drawMap();
+};
 const aim = (e) => {
   torch.style.setProperty("--mx", `${e.clientX}px`);
   torch.style.setProperty("--my", `${e.clientY}px`);
@@ -72,7 +75,61 @@ setInterval(() => {
     if (n.lit >= READ_AFTER && !read.has(n.id)) {
       read.add(n.id);
       n.el.classList.add("read");
+      markRead(n);
       try { localStorage.setItem("papa:read", JSON.stringify([...read])); } catch {}
     }
   }
 }, 100);
+
+// minimap: every note is a star; the box is what you can currently see
+const SIZE = 150;
+const field = document.getElementById("field");
+const view = document.getElementById("view");
+const count = document.getElementById("count");
+const xs = notes.map((n) => +n.el.dataset.x);
+const ys = notes.map((n) => +n.el.dataset.y);
+const pad = 400;
+const minX = Math.min(0, ...xs) - pad, maxX = Math.max(0, ...xs) + pad;
+const minY = Math.min(0, ...ys) - pad, maxY = Math.max(0, ...ys) + pad;
+const span = Math.max(maxX - minX, maxY - minY);
+const offX = minX - (span - (maxX - minX)) / 2; // keep the map square and centred
+const offY = minY - (span - (maxY - minY)) / 2;
+const toMap = (w, o) => ((w - o) / span) * SIZE;
+
+notes.forEach((n, i) => {
+  const star = document.createElement("b");
+  star.style.left = `${toMap(xs[i], offX)}px`;
+  star.style.top = `${toMap(ys[i], offY)}px`;
+  star.className = read.has(n.id) ? "read" : "";
+  n.star = star;
+  field.append(star);
+});
+
+function updateCount() {
+  count.textContent = `${read.size} / ${notes.length} read`;
+}
+function markRead(n) {
+  n.star.classList.add("read");
+  updateCount();
+}
+function drawMap() {
+  const w = (innerWidth / span) * SIZE, h = (innerHeight / span) * SIZE;
+  view.style.width = `${w}px`;
+  view.style.height = `${h}px`;
+  view.style.left = `${toMap(-x, offX) - w / 2}px`;
+  view.style.top = `${toMap(-y, offY) - h / 2}px`;
+}
+updateCount();
+
+// click or drag on the map to jump there
+const jump = (e) => {
+  const r = field.getBoundingClientRect();
+  x = -((e.clientX - r.left) / SIZE * span + offX);
+  y = -((e.clientY - r.top) / SIZE * span + offY);
+  draw();
+};
+let jumping = false;
+field.addEventListener("pointerdown", (e) => { jumping = true; field.setPointerCapture(e.pointerId); jump(e); });
+field.addEventListener("pointermove", (e) => jumping && jump(e));
+field.addEventListener("pointerup", () => (jumping = false));
+field.addEventListener("pointercancel", () => (jumping = false));
