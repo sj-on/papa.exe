@@ -24,6 +24,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #17150f; }
 #map {
   position: fixed; right: 16px; bottom: 16px; width: 150px;
   font: 12px "Courier Prime", monospace; color: #b9b189;
+  z-index: 10;
 }
 #count { margin: 0 0 6px; text-align: right; }
 #field {
